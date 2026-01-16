@@ -1,0 +1,658 @@
+{
+  "generated_at": "2026-01-16T16:43:23.595675",
+  "total_jobs_analyzed": 33716,
+  "date_range": {
+    "from": "2025-09-19",
+    "to": "2026-12-31"
+  },
+  "skill_demand": {
+    "top_languages": [
+      {
+        "name": "PHP",
+        "count": 1575
+      },
+      {
+        "name": "HTML",
+        "count": 967
+      },
+      {
+        "name": "CSS",
+        "count": 584
+      },
+      {
+        "name": "Java",
+        "count": 584
+      },
+      {
+        "name": "Python",
+        "count": 532
+      },
+      {
+        "name": "C#",
+        "count": 531
+      },
+      {
+        "name": "JavaScript",
+        "count": 416
+      },
+      {
+        "name": "SQL",
+        "count": 397
+      },
+      {
+        "name": "C++",
+        "count": 130
+      },
+      {
+        "name": "Swift",
+        "count": 86
+      },
+      {
+        "name": "Ruby",
+        "count": 81
+      },
+      {
+        "name": "TypeScript",
+        "count": 64
+      },
+      {
+        "name": "Shell",
+        "count": 57
+      },
+      {
+        "name": "Golang",
+        "count": 52
+      },
+      {
+        "name": "Kotlin",
+        "count": 50
+      }
+    ],
+    "top_technologies": [
+      {
+        "name": ".NET",
+        "count": 1705
+      },
+      {
+        "name": "React",
+        "count": 1508
+      },
+      {
+        "name": "MySQL",
+        "count": 1095
+      },
+      {
+        "name": "Node.js",
+        "count": 1014
+      },
+      {
+        "name": "Laravel",
+        "count": 980
+      },
+      {
+        "name": "ASP.NET",
+        "count": 710
+      },
+      {
+        "name": "Angular",
+        "count": 631
+      },
+      {
+        "name": "React Native",
+        "count": 528
+      },
+      {
+        "name": "Flutter",
+        "count": 388
+      },
+      {
+        "name": "Linux",
+        "count": 334
+      },
+      {
+        "name": "MongoDB",
+        "count": 330
+      },
+      {
+        "name": "Vue",
+        "count": 294
+      },
+      {
+        "name": "AWS",
+        "count": 227
+      },
+      {
+        "name": "Express",
+        "count": 212
+      },
+      {
+        "name": "PostgreSQL",
+        "count": 199
+      }
+    ]
+  },
+  "role_demand": [
+    {
+      "Role": "Software Engineer",
+      "JobCount": 7136,
+      "Percentage": 21.2
+    },
+    {
+      "Role": "Web Developer",
+      "JobCount": 5889,
+      "Percentage": 17.5
+    },
+    {
+      "Role": "Other IT",
+      "JobCount": 3747,
+      "Percentage": 11.1
+    },
+    {
+      "Role": "Mobile Developer",
+      "JobCount": 3671,
+      "Percentage": 10.9
+    },
+    {
+      "Role": "Automation Developer",
+      "JobCount": 2002,
+      "Percentage": 5.9
+    },
+    {
+      "Role": "Backend Developer",
+      "JobCount": 1574,
+      "Percentage": 4.7
+    },
+    {
+      "Role": "Graphic Designer",
+      "JobCount": 1419,
+      "Percentage": 4.2
+    },
+    {
+      "Role": "SEO Specialist",
+      "JobCount": 1039,
+      "Percentage": 3.1
+    },
+    {
+      "Role": "UI/UX Designer",
+      "JobCount": 917,
+      "Percentage": 2.7
+    },
+    {
+      "Role": "Network Engineer",
+      "JobCount": 660,
+      "Percentage": 2.0
+    },
+    {
+      "Role": "IT Support",
+      "JobCount": 585,
+      "Percentage": 1.7
+    },
+    {
+      "Role": "Frontend Developer",
+      "JobCount": 543,
+      "Percentage": 1.6
+    },
+    {
+      "Role": "Data Analyst",
+      "JobCount": 474,
+      "Percentage": 1.4
+    },
+    {
+      "Role": "QA/Tester",
+      "JobCount": 443,
+      "Percentage": 1.3
+    },
+    {
+      "Role": "Data Scientist",
+      "JobCount": 405,
+      "Percentage": 1.2
+    }
+  ],
+  "trend_predictions": {
+    "DevOps Engineer": {
+      "earlier_market_share": 0.45,
+      "recent_market_share": 3.23,
+      "change_pp": 2.78,
+      "trend": "📈 Tăng mạnh",
+      "earlier_count": 148,
+      "recent_count": 35
+    },
+    "Network Engineer": {
+      "earlier_market_share": 1.95,
+      "recent_market_share": 2.21,
+      "change_pp": 0.27,
+      "trend": "➡️ Ổn định",
+      "earlier_count": 635,
+      "recent_count": 24
+    },
+    "System Administrator": {
+      "earlier_market_share": 0.34,
+      "recent_market_share": 2.68,
+      "change_pp": 2.34,
+      "trend": "📈 Tăng mạnh",
+      "earlier_count": 111,
+      "recent_count": 29
+    },
+    "Software Engineer": {
+      "earlier_market_share": 21.21,
+      "recent_market_share": 19.56,
+      "change_pp": -1.66,
+      "trend": "📉 Giảm mạnh",
+      "earlier_count": 6920,
+      "recent_count": 212
+    },
+    "Business Analyst": {
+      "earlier_market_share": 0.42,
+      "recent_market_share": 1.57,
+      "change_pp": 1.15,
+      "trend": "📈 Tăng mạnh",
+      "earlier_count": 138,
+      "recent_count": 17
+    },
+    "Data Analyst": {
+      "earlier_market_share": 1.18,
+      "recent_market_share": 8.12,
+      "change_pp": 6.93,
+      "trend": "📈 Tăng mạnh",
+      "earlier_count": 386,
+      "recent_count": 88
+    },
+    "Frontend Developer": {
+      "earlier_market_share": 1.64,
+      "recent_market_share": 0.74,
+      "change_pp": -0.9,
+      "trend": "📉 Giảm nhẹ",
+      "earlier_count": 535,
+      "recent_count": 8
+    },
+    "Data Scientist": {
+      "earlier_market_share": 1.08,
+      "recent_market_share": 4.89,
+      "change_pp": 3.81,
+      "trend": "📈 Tăng mạnh",
+      "earlier_count": 352,
+      "recent_count": 53
+    },
+    "Data Engineer": {
+      "earlier_market_share": 0.19,
+      "recent_market_share": 3.23,
+      "change_pp": 3.04,
+      "trend": "📈 Tăng mạnh",
+      "earlier_count": 62,
+      "recent_count": 35
+    },
+    "IT Consultant": {
+      "earlier_market_share": 0.49,
+      "recent_market_share": 0.74,
+      "change_pp": 0.24,
+      "trend": "➡️ Ổn định",
+      "earlier_count": 161,
+      "recent_count": 8
+    },
+    "Backend Developer": {
+      "earlier_market_share": 4.69,
+      "recent_market_share": 3.97,
+      "change_pp": -0.73,
+      "trend": "📉 Giảm nhẹ",
+      "earlier_count": 1531,
+      "recent_count": 43
+    },
+    "ERP/SAP": {
+      "earlier_market_share": 0.09,
+      "recent_market_share": 1.48,
+      "change_pp": 1.38,
+      "trend": "📈 Tăng mạnh",
+      "earlier_count": 30,
+      "recent_count": 16
+    },
+    "QA/Tester": {
+      "earlier_market_share": 1.21,
+      "recent_market_share": 4.24,
+      "change_pp": 3.03,
+      "trend": "📈 Tăng mạnh",
+      "earlier_count": 396,
+      "recent_count": 46
+    },
+    "Product Manager": {
+      "earlier_market_share": 0.71,
+      "recent_market_share": 2.4,
+      "change_pp": 1.69,
+      "trend": "📈 Tăng mạnh",
+      "earlier_count": 231,
+      "recent_count": 26
+    },
+    "Senior Developer": {
+      "earlier_market_share": 0.2,
+      "recent_market_share": 3.87,
+      "change_pp": 3.68,
+      "trend": "📈 Tăng mạnh",
+      "earlier_count": 65,
+      "recent_count": 42
+    },
+    "IT Support": {
+      "earlier_market_share": 1.68,
+      "recent_market_share": 3.41,
+      "change_pp": 1.73,
+      "trend": "📈 Tăng mạnh",
+      "earlier_count": 548,
+      "recent_count": 37
+    },
+    "Hardware Engineer": {
+      "earlier_market_share": 0.26,
+      "recent_market_share": 1.66,
+      "change_pp": 1.4,
+      "trend": "📈 Tăng mạnh",
+      "earlier_count": 85,
+      "recent_count": 18
+    },
+    "Fullstack Developer": {
+      "earlier_market_share": 0.59,
+      "recent_market_share": 1.66,
+      "change_pp": 1.07,
+      "trend": "📈 Tăng mạnh",
+      "earlier_count": 194,
+      "recent_count": 18
+    },
+    "Project Manager": {
+      "earlier_market_share": 0.74,
+      "recent_market_share": 3.69,
+      "change_pp": 2.95,
+      "trend": "📈 Tăng mạnh",
+      "earlier_count": 240,
+      "recent_count": 40
+    },
+    "Automation Developer": {
+      "earlier_market_share": 6.11,
+      "recent_market_share": 0.83,
+      "change_pp": -5.28,
+      "trend": "📉 Giảm mạnh",
+      "earlier_count": 1993,
+      "recent_count": 9
+    },
+    "IT Intern": {
+      "earlier_market_share": 0.29,
+      "recent_market_share": 0.28,
+      "change_pp": -0.01,
+      "trend": "➡️ Ổn định",
+      "earlier_count": 93,
+      "recent_count": 3
+    },
+    "Other IT": {
+      "earlier_market_share": 11.21,
+      "recent_market_share": 8.03,
+      "change_pp": -3.19,
+      "trend": "📉 Giảm mạnh",
+      "earlier_count": 3658,
+      "recent_count": 87
+    },
+    "Solution Architect": {
+      "earlier_market_share": 0.12,
+      "recent_market_share": 1.48,
+      "change_pp": 1.36,
+      "trend": "📈 Tăng mạnh",
+      "earlier_count": 39,
+      "recent_count": 16
+    },
+    "Security Engineer": {
+      "earlier_market_share": 0.83,
+      "recent_market_share": 2.86,
+      "change_pp": 2.03,
+      "trend": "📈 Tăng mạnh",
+      "earlier_count": 271,
+      "recent_count": 31
+    },
+    "UI/UX Designer": {
+      "earlier_market_share": 2.77,
+      "recent_market_share": 1.2,
+      "change_pp": -1.57,
+      "trend": "📉 Giảm mạnh",
+      "earlier_count": 904,
+      "recent_count": 13
+    },
+    "Technical Lead": {
+      "earlier_market_share": 0.29,
+      "recent_market_share": 2.12,
+      "change_pp": 1.83,
+      "trend": "📈 Tăng mạnh",
+      "earlier_count": 95,
+      "recent_count": 23
+    },
+    "Database Administrator": {
+      "earlier_market_share": 0.15,
+      "recent_market_share": 0.92,
+      "change_pp": 0.77,
+      "trend": "📈 Tăng nhẹ",
+      "earlier_count": 49,
+      "recent_count": 10
+    },
+    "Web Developer": {
+      "earlier_market_share": 18.04,
+      "recent_market_share": 0.28,
+      "change_pp": -17.77,
+      "trend": "📉 Giảm mạnh",
+      "earlier_count": 5886,
+      "recent_count": 3
+    },
+    "IT Manager": {
+      "earlier_market_share": 0.3,
+      "recent_market_share": 2.95,
+      "change_pp": 2.65,
+      "trend": "📈 Tăng mạnh",
+      "earlier_count": 99,
+      "recent_count": 32
+    },
+    "Mobile Developer": {
+      "earlier_market_share": 11.21,
+      "recent_market_share": 1.29,
+      "change_pp": -9.92,
+      "trend": "📉 Giảm mạnh",
+      "earlier_count": 3656,
+      "recent_count": 14
+    },
+    "Graphic Designer": {
+      "earlier_market_share": 4.33,
+      "recent_market_share": 0.74,
+      "change_pp": -3.59,
+      "trend": "📉 Giảm mạnh",
+      "earlier_count": 1411,
+      "recent_count": 8
+    },
+    "Game Developer": {
+      "earlier_market_share": 0.46,
+      "recent_market_share": 0.46,
+      "change_pp": 0.0,
+      "trend": "➡️ Ổn định",
+      "earlier_count": 149,
+      "recent_count": 5
+    },
+    "SEO Specialist": {
+      "earlier_market_share": 3.18,
+      "recent_market_share": 0.28,
+      "change_pp": -2.9,
+      "trend": "📉 Giảm mạnh",
+      "earlier_count": 1036,
+      "recent_count": 3
+    },
+    "Non-IT": {
+      "earlier_market_share": 0.82,
+      "recent_market_share": 1.11,
+      "change_pp": 0.28,
+      "trend": "➡️ Ổn định",
+      "earlier_count": 269,
+      "recent_count": 12
+    },
+    "IT Coordinator": {
+      "earlier_market_share": 0.32,
+      "recent_market_share": 0.37,
+      "change_pp": 0.05,
+      "trend": "➡️ Ổn định",
+      "earlier_count": 105,
+      "recent_count": 4
+    },
+    "BrSE": {
+      "earlier_market_share": 0.09,
+      "recent_market_share": 0.46,
+      "change_pp": 0.37,
+      "trend": "📈 Tăng nhẹ",
+      "earlier_count": 29,
+      "recent_count": 5
+    },
+    "Blockchain Developer": {
+      "earlier_market_share": 0.22,
+      "recent_market_share": 0.09,
+      "change_pp": -0.13,
+      "trend": "➡️ Ổn định",
+      "earlier_count": 72,
+      "recent_count": 1
+    }
+  },
+  "salary_predictions": {
+    "metrics": {
+      "mae": 6.8152589682480755,
+      "r2": 0.24729214694159607,
+      "cv_r2_mean": 0.05352005791582526,
+      "cv_r2_std": 0.11939168711116666,
+      "feature_importance": {
+        "ITRoleType": 0.43037446770061527,
+        "is_junior": 0.1693010548372887,
+        "Source": 0.08661915542149476,
+        "is_mid": 0.0864990035618442,
+        "City": 0.07352775702000437,
+        "is_senior": 0.07284463372789642,
+        "lang_count": 0.02105734875898177,
+        "is_management": 0.00971790611051187,
+        "lang_Python": 0.009433341922180667,
+        "tech_count": 0.008380728720742744
+      },
+      "use_log_transform": true
+    },
+    "predictions": [
+      {
+        "role": "Backend Developer",
+        "city": "Hồ Chí Minh",
+        "predicted_salary": 21.2,
+        "predicted_salary_with_cloud": 14.9
+      },
+      {
+        "role": "Backend Developer",
+        "city": "Hà Nội",
+        "predicted_salary": 19.1,
+        "predicted_salary_with_cloud": 29.4
+      },
+      {
+        "role": "Backend Developer",
+        "city": "Đà Nẵng",
+        "predicted_salary": 19.4,
+        "predicted_salary_with_cloud": 13.2
+      },
+      {
+        "role": "Frontend Developer",
+        "city": "Hồ Chí Minh",
+        "predicted_salary": 19.4,
+        "predicted_salary_with_cloud": 32.0
+      },
+      {
+        "role": "Frontend Developer",
+        "city": "Hà Nội",
+        "predicted_salary": 14.6,
+        "predicted_salary_with_cloud": 37.1
+      },
+      {
+        "role": "Frontend Developer",
+        "city": "Đà Nẵng",
+        "predicted_salary": 18.0,
+        "predicted_salary_with_cloud": 29.3
+      },
+      {
+        "role": "Fullstack Developer",
+        "city": "Hồ Chí Minh",
+        "predicted_salary": 16.0,
+        "predicted_salary_with_cloud": 28.7
+      },
+      {
+        "role": "Fullstack Developer",
+        "city": "Hà Nội",
+        "predicted_salary": 14.4,
+        "predicted_salary_with_cloud": 37.5
+      },
+      {
+        "role": "Fullstack Developer",
+        "city": "Đà Nẵng",
+        "predicted_salary": 14.1,
+        "predicted_salary_with_cloud": 25.2
+      },
+      {
+        "role": "Mobile Developer",
+        "city": "Hồ Chí Minh",
+        "predicted_salary": 13.5,
+        "predicted_salary_with_cloud": 24.1
+      },
+      {
+        "role": "Mobile Developer",
+        "city": "Hà Nội",
+        "predicted_salary": 15.5,
+        "predicted_salary_with_cloud": 35.5
+      },
+      {
+        "role": "Mobile Developer",
+        "city": "Đà Nẵng",
+        "predicted_salary": 10.0,
+        "predicted_salary_with_cloud": 17.2
+      },
+      {
+        "role": "Data Scientist",
+        "city": "Hồ Chí Minh",
+        "predicted_salary": 25.2,
+        "predicted_salary_with_cloud": 39.6
+      },
+      {
+        "role": "Data Scientist",
+        "city": "Hà Nội",
+        "predicted_salary": 17.2,
+        "predicted_salary_with_cloud": 43.6
+      },
+      {
+        "role": "Data Scientist",
+        "city": "Đà Nẵng",
+        "predicted_salary": 19.4,
+        "predicted_salary_with_cloud": 30.0
+      },
+      {
+        "role": "DevOps Engineer",
+        "city": "Hồ Chí Minh",
+        "predicted_salary": 18.3,
+        "predicted_salary_with_cloud": 32.2
+      },
+      {
+        "role": "DevOps Engineer",
+        "city": "Hà Nội",
+        "predicted_salary": 18.3,
+        "predicted_salary_with_cloud": 46.8
+      },
+      {
+        "role": "DevOps Engineer",
+        "city": "Đà Nẵng",
+        "predicted_salary": 15.5,
+        "predicted_salary_with_cloud": 27.5
+      },
+      {
+        "role": "QA/Tester",
+        "city": "Hồ Chí Minh",
+        "predicted_salary": 9.6,
+        "predicted_salary_with_cloud": 18.8
+      },
+      {
+        "role": "QA/Tester",
+        "city": "Hà Nội",
+        "predicted_salary": 8.4,
+        "predicted_salary_with_cloud": 22.3
+      },
+      {
+        "role": "QA/Tester",
+        "city": "Đà Nẵng",
+        "predicted_salary": 8.2,
+        "predicted_salary_with_cloud": 15.6
+      }
+    ]
+  }
+}

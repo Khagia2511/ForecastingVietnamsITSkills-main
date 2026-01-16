@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dự báo Kỹ năng CNTT Việt Nam</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.0.0/fonts/remixicon.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            min-height: 100vh;
+            color: #e2e8f0;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: #1e293b;
+            border-bottom: 1px solid #334155;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            color: #f1f5f9;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .header p {
+            color: #94a3b8;
+            font-size: 1rem;
+        }
+
+        .nav-tabs {
+            margin-top: 24px;
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 1px solid #334155;
+            color: #94a3b8;
+            padding: 10px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-family: inherit;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover {
+            border-color: #3b82f6;
+            color: #e2e8f0;
+        }
+
+        .tab-btn.active {
+            background: #3b82f6;
+            border-color: #3b82f6;
+            color: #fff;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .stats-overview {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 24px;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 20px 32px;
+            text-align: center;
+            border: 1px solid #334155;
+            min-width: 140px;
+        }
+
+        .stat-card h3 {
+            font-size: 2rem;
+            color: #3b82f6;
+            font-weight: 600;
+        }
+
+        .stat-card p {
+            color: #94a3b8;
+            margin-top: 4px;
+            font-size: 0.85rem;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+            gap: 24px;
+            padding: 24px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .chart-container {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #334155;
+        }
+
+        .chart-container h2 {
+            margin-bottom: 16px;
+            font-size: 1rem;
+            color: #f1f5f9;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .chart-container h2 i {
+            color: #3b82f6;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            height: 320px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #94a3b8;
+        }
+
+        .filters {
+            background: #1e293b;
+            padding: 20px 24px;
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            border-bottom: 1px solid #334155;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
+            min-width: 160px;
+            max-width: 220px;
+        }
+
+        .filter-group label {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .filter-group select,
+        .filter-group input {
+            background: #0f172a;
+            border: 1px solid #334155;
+            color: #e2e8f0;
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            width: 100%;
+        }
+
+        .filter-group select:focus,
+        .filter-group input:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 8px;
+            align-items: flex-end;
+        }
+
+        .btn {
+            background: #3b82f6;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn:hover {
+            background: #2563eb;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid #334155;
+            color: #94a3b8;
+        }
+
+        .btn-secondary:hover {
+            border-color: #3b82f6;
+            color: #e2e8f0;
+            background: transparent;
+        }
+
+        .jobs-container,
+        .ml-container {
+            padding: 24px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .jobs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 16px;
+        }
+
+        .job-card {
+            background: #1e293b;
+            border-radius: 10px;
+            padding: 18px;
+            border: 1px solid #334155;
+            transition: border-color 0.2s;
+        }
+
+        .job-card:hover {
+            border-color: #3b82f6;
+        }
+
+        .job-card h3 {
+            color: #f1f5f9;
+            font-size: 1rem;
+            margin-bottom: 8px;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .job-card .company {
+            color: #94a3b8;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .job-card .meta {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+
+        .job-card .meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .job-card .skills {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .skill-tag {
+            background: #0f172a;
+            color: #3b82f6;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            border: 1px solid #334155;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 24px;
+            align-items: center;
+        }
+
+        .pagination button {
+            background: #1e293b;
+            border: 1px solid #334155;
+            color: #e2e8f0;
+            padding: 10px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pagination button:hover:not(:disabled) {
+            border-color: #3b82f6;
+        }
+
+        .pagination button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .pagination span {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .results-info {
+            color: #94a3b8;
+            margin-bottom: 16px;
+            font-size: 0.9rem;
+        }
+
+        .results-info strong {
+            color: #3b82f6;
+        }
+
+        .ml-section {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            border: 1px solid #334155;
+        }
+
+        .ml-section h2 {
+            color: #f1f5f9;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .ml-section h2 i {
+            color: #3b82f6;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        .skill-item {
+            background: #0f172a;
+            padding: 14px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+        }
+
+        .skill-item.hot {
+            border-left: 3px solid #ef4444;
+        }
+
+        .skill-item.emerging {
+            border-left: 3px solid #3b82f6;
+        }
+
+        .skill-item h4 {
+            color: #f1f5f9;
+            margin-bottom: 4px;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .skill-item p {
+            color: #64748b;
+            font-size: 0.8rem;
+        }
+
+        .career-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        .career-card {
+            background: #0f172a;
+            padding: 18px;
+            border-radius: 10px;
+            border: 1px solid #334155;
+        }
+
+        .career-card h3 {
+            color: #f1f5f9;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .career-card .salary {
+            color: #22c55e;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .career-card .growth {
+            color: #94a3b8;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .career-card .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-bottom: 10px;
+        }
+
+        .career-card p {
+            color: #64748b;
+            font-size: 0.8rem;
+            line-height: 1.4;
+        }
+
+        .exp-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .exp-card {
+            background: #0f172a;
+            padding: 18px;
+            border-radius: 10px;
+            border: 1px solid #334155;
+        }
+
+        .exp-card h3 {
+            color: #f1f5f9;
+            margin-bottom: 14px;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .exp-card h3 i {
+            color: #3b82f6;
+        }
+
+        .exp-card ul {
+            list-style: none;
+        }
+
+        .exp-card li {
+            padding: 8px 0;
+            border-bottom: 1px solid #334155;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+        }
+
+        .exp-card li:last-child {
+            border-bottom: none;
+        }
+
+        .exp-card li span:first-child {
+            color: #e2e8f0;
+        }
+
+        .exp-card li span:last-child {
+            color: #3b82f6;
+            font-weight: 500;
+        }
+
+        .ml-info-box {
+            background: linear-gradient(135deg, #1e3a5f 0%, #1e293b 100%);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            border: 1px solid #3b82f6;
+        }
+
+        .ml-info-box h3 {
+            color: #3b82f6;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .ml-info-box p {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .ml-info-box .meta-info {
+            display: flex;
+            gap: 24px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+
+        .ml-info-box .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #e2e8f0;
+            font-size: 0.85rem;
+        }
+
+        .ml-info-box .meta-item i {
+            color: #3b82f6;
+        }
+
+        .trend-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .trend-table th,
+        .trend-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #334155;
+        }
+
+        .trend-table th {
+            color: #94a3b8;
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+
+        .trend-table td {
+            color: #e2e8f0;
+            font-size: 0.9rem;
+        }
+
+        .trend-table .trend-up {
+            color: #22c55e;
+        }
+
+        .trend-table .trend-down {
+            color: #ef4444;
+        }
+
+        .salary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .salary-card {
+            background: #0f172a;
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            text-align: center;
+        }
+
+        .salary-card h4 {
+            color: #f1f5f9;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .salary-card .amount {
+            color: #22c55e;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .salary-card .label {
+            color: #64748b;
+            font-size: 0.75rem;
+            margin-top: 4px;
+        }
+
+        @media (max-width: 768px) {
+            .exp-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .jobs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-group {
+                max-width: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <h1>Dự báo Kỹ năng CNTT Việt Nam</h1>
+        <p>Phân tích xu hướng tuyển dụng IT trong kỷ nguyên AI</p>
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="showTab('dashboard')"><i class="ri-dashboard-line"></i>
+                Dashboard</button>
+            <button class="tab-btn" onclick="showTab('ml')"><i class="ri-robot-line"></i> ML Predictions</button>
+            <button class="tab-btn" onclick="showTab('jobs')"><i class="ri-briefcase-line"></i> Việc làm</button>
+        </div>
+    </div>
+
+    <!-- Dashboard Tab -->
+    <div id="dashboardTab" class="tab-content active">
+        <div class="stats-overview" id="statsOverview">
+            <div class="loading">Đang tải...</div>
+        </div>
+        <div class="dashboard">
+            <div class="chart-container">
+                <h2><i class="ri-bar-chart-box-line"></i> Top 15 Kỹ năng</h2>
+                <div class="chart-wrapper"><canvas id="skillsChart"></canvas></div>
+            </div>
+            <div class="chart-container">
+                <h2><i class="ri-folder-line"></i> Phân bố Vị trí IT</h2>
+                <div class="chart-wrapper"><canvas id="categoryChart"></canvas></div>
+            </div>
+            <div class="chart-container">
+                <h2><i class="ri-map-pin-line"></i> Top Thành phố</h2>
+                <div class="chart-wrapper"><canvas id="locationChart"></canvas></div>
+            </div>
+            <div class="chart-container">
+                <h2><i class="ri-user-star-line"></i> Top Roles</h2>
+                <div class="chart-wrapper"><canvas id="subcategoryChart"></canvas></div>
+            </div>
+            <div class="chart-container">
+                <h2><i class="ri-money-dollar-circle-line"></i> Phân bố Lương (triệu VND)</h2>
+                <div class="chart-wrapper"><canvas id="salaryChart"></canvas></div>
+            </div>
+            <div class="chart-container">
+                <h2><i class="ri-funds-line"></i> Lương TB theo Role (triệu VND)</h2>
+                <div class="chart-wrapper"><canvas id="salaryByCategoryChart"></canvas></div>
+            </div>
+            <div class="chart-container">
+                <h2><i class="ri-exchange-line"></i> Skills theo Nguồn</h2>
+                <div class="chart-wrapper" style="height:380px"><canvas id="skillsTrendChart"></canvas></div>
+            </div>
+            <div class="chart-container">
+                <h2><i class="ri-pie-chart-line"></i> Nguồn dữ liệu</h2>
+                <div class="chart-wrapper"><canvas id="sourceChart"></canvas></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ML Predictions Tab -->
+    <div id="mlTab" class="tab-content">
+        <div class="ml-container">
+            <div class="ml-info-box" id="mlInfoBox">
+                <h3><i class="ri-robot-line"></i> Machine Learning Predictions</h3>
+                <p>Dự báo xu hướng việc làm IT sử dụng Prophet (Time Series) và Random Forest (Salary Prediction)</p>
+                <div class="meta-info" id="mlMeta"></div>
+            </div>
+
+            <div class="ml-section">
+                <h2><i class="ri-code-s-slash-line"></i> Top Programming Languages</h2>
+                <div class="chart-wrapper" style="height:350px"><canvas id="mlLanguagesChart"></canvas></div>
+            </div>
+
+            <div class="ml-section">
+                <h2><i class="ri-stack-line"></i> Top Technologies</h2>
+                <div class="chart-wrapper" style="height:350px"><canvas id="mlTechChart"></canvas></div>
+            </div>
+
+            <div class="ml-section">
+                <h2><i class="ri-pie-chart-2-line"></i> Phân bố Roles</h2>
+                <div class="chart-wrapper" style="height:400px"><canvas id="mlRolesChart"></canvas></div>
+            </div>
+
+            <div class="ml-section">
+                <h2><i class="ri-line-chart-line"></i> Phân tích Xu hướng theo Role</h2>
+                <div style="overflow-x: auto;">
+                    <table class="trend-table" id="trendTable">
+                        <thead>
+                            <tr>
+                                <th>Role</th>
+                                <th>Trước đó (%)</th>
+                                <th>Gần đây (%)</th>
+                                <th>Thay đổi</th>
+                                <th>Xu hướng</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="ml-section">
+                <h2><i class="ri-money-dollar-circle-line"></i> Dự báo Lương theo Role</h2>
+                <div class="salary-grid" id="salaryByRole"></div>
+            </div>
+
+            <div class="ml-section">
+                <h2><i class="ri-map-pin-line"></i> Dự báo Lương theo Thành phố</h2>
+                <div class="salary-grid" id="salaryByCity"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Jobs Tab -->
+    <div id="jobsTab" class="tab-content">
+        <div class="filters">
+            <div class="filter-group"><label><i class="ri-search-line"></i> Tìm kiếm</label><input type="text"
+                    id="searchInput" placeholder="Tên việc làm, công ty..."></div>
+            <div class="filter-group"><label><i class="ri-folder-line"></i> Role</label><select id="categoryFilter">
+                    <option value="">Tất cả</option>
+                </select></div>
+            <div class="filter-group"><label><i class="ri-map-pin-line"></i> Thành phố</label><select
+                    id="locationFilter">
+                    <option value="">Tất cả</option>
+                </select></div>
+            <div class="filter-group"><label><i class="ri-code-s-slash-line"></i> Kỹ năng</label><select
+                    id="skillFilter">
+                    <option value="">Tất cả</option>
+                </select></div>
+            <div class="filter-group"><label><i class="ri-newspaper-line"></i> Nguồn</label><select id="sourceFilter">
+                    <option value="">Tất cả</option>
+                </select></div>
+            <div class="filter-actions">
+                <button class="btn" onclick="searchJobs()"><i class="ri-search-line"></i> Tìm</button>
+                <button class="btn btn-secondary" onclick="resetFilters()"><i class="ri-refresh-line"></i>
+                    Reset</button>
+                <button class="btn btn-secondary" onclick="exportData()"><i class="ri-download-line"></i>
+                    Export</button>
+            </div>
+        </div>
+        <div class="jobs-container">
+            <div class="results-info" id="resultsInfo"></div>
+            <div class="jobs-grid" id="jobsGrid"></div>
+            <div class="pagination" id="pagination"></div>
+        </div>
+    </div>
+
+    <script>
+        Chart.defaults.font.family = "'Inter', sans-serif";
+        const colors = ['#3b82f6', '#8b5cf6', '#ef4444', '#22c55e', '#f59e0b', '#06b6d4', '#ec4899', '#64748b', '#14b8a6', '#f97316', '#a855f7', '#84cc16'];
+        let currentPage = 1, filtersData = {}, mlLoaded = false;
+
+        function showTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tab + 'Tab').classList.add('active');
+            event.target.closest('.tab-btn').classList.add('active');
+            if (tab === 'jobs' && !filtersData.categories) loadFilters();
+            if (tab === 'ml' && !mlLoaded) { loadMLPredictions(); mlLoaded = true; }
+        }
+
+        // ML Predictions
+        async function loadMLPredictions() {
+            try {
+                const [summary, trends, salary] = await Promise.all([
+                    fetch('/api/predictions/summary').then(r => r.json()),
+                    fetch('/api/predictions/trends').then(r => r.json()),
+                    fetch('/api/predictions/salary').then(r => r.json())
+                ]);
+
+                // Meta info
+                document.getElementById('mlMeta').innerHTML = `
+                    <div class="meta-item"><i class="ri-database-2-line"></i> ${summary.total_jobs_analyzed?.toLocaleString() || 0} jobs phân tích</div>
+                    <div class="meta-item"><i class="ri-calendar-line"></i> ${summary.date_range?.from || ''} → ${summary.date_range?.to || ''}</div>
+                    <div class="meta-item"><i class="ri-time-line"></i> ${summary.generated_at?.split('T')[0] || ''}</div>
+                `;
+
+                // Languages chart
+                const langs = summary.top_languages || [];
+                new Chart(document.getElementById('mlLanguagesChart').getContext('2d'), {
+                    type: 'bar',
+                    data: { labels: langs.map(l => l.name), datasets: [{ label: 'Số lượng', data: langs.map(l => l.count), backgroundColor: colors, borderRadius: 4 }] },
+                    options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: '#94a3b8' }, grid: { color: '#334155' } }, y: { ticks: { color: '#e2e8f0' }, grid: { color: '#334155' } } } }
+                });
+
+                // Technologies chart
+                const techs = summary.top_technologies || [];
+                new Chart(document.getElementById('mlTechChart').getContext('2d'), {
+                    type: 'bar',
+                    data: { labels: techs.map(t => t.name), datasets: [{ label: 'Số lượng', data: techs.map(t => t.count), backgroundColor: colors, borderRadius: 4 }] },
+                    options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: '#94a3b8' }, grid: { color: '#334155' } }, y: { ticks: { color: '#e2e8f0' }, grid: { color: '#334155' } } } }
+                });
+
+                // Roles pie chart
+                const roles = summary.role_demand || [];
+                new Chart(document.getElementById('mlRolesChart').getContext('2d'), {
+                    type: 'doughnut',
+                    data: { labels: roles.map(r => r.Role), datasets: [{ data: roles.map(r => r.JobCount), backgroundColor: colors, borderWidth: 2, borderColor: '#1e293b' }] },
+                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right', labels: { color: '#e2e8f0', padding: 10, font: { size: 11 } } } } }
+                });
+
+                // Trend table
+                const tbody = document.querySelector('#trendTable tbody');
+                tbody.innerHTML = trends.slice(0, 15).map(t => `
+                    <tr>
+                        <td>${t.role}</td>
+                        <td>${t.earlier_market_share?.toFixed(1) || 0}%</td>
+                        <td>${t.recent_market_share?.toFixed(1) || 0}%</td>
+                        <td class="${t.change_pp > 0 ? 'trend-up' : 'trend-down'}">${t.change_pp > 0 ? '+' : ''}${t.change_pp?.toFixed(2) || 0}pp</td>
+                        <td>${t.trend}</td>
+                    </tr>
+                `).join('');
+
+                // Salary by role
+                const byRole = salary.by_role || [];
+                document.getElementById('salaryByRole').innerHTML = byRole.slice(0, 8).map(r => `
+                    <div class="salary-card">
+                        <h4>${r.role}</h4>
+                        <div class="amount">${r.avg_salary?.toFixed(1) || 0}</div>
+                        <div class="label">triệu VND/tháng</div>
+                    </div>
+                `).join('');
+
+                // Salary by city
+                const byCity = salary.by_city || [];
+                document.getElementById('salaryByCity').innerHTML = byCity.slice(0, 8).map(c => `
+                    <div class="salary-card">
+                        <h4>${c.city}</h4>
+                        <div class="amount">${c.avg_salary?.toFixed(1) || 0}</div>
+                        <div class="label">triệu VND/tháng</div>
+                    </div>
+                `).join('');
+
+            } catch (err) {
+                console.error('Error loading ML predictions:', err);
+                document.getElementById('mlMeta').innerHTML = '<div class="meta-item" style="color:#ef4444">Không thể tải dữ liệu predictions</div>';
+            }
+        }
+
+        // Jobs tab
+        async function loadFilters() {
+            const res = await fetch('/api/filters');
+            filtersData = await res.json();
+            filtersData.categories.forEach(c => document.getElementById('categoryFilter').innerHTML += `<option value="${c}">${c}</option>`);
+            filtersData.locations.slice(0, 20).forEach(l => document.getElementById('locationFilter').innerHTML += `<option value="${l}">${l}</option>`);
+            filtersData.skills.slice(0, 50).forEach(s => document.getElementById('skillFilter').innerHTML += `<option value="${s}">${s}</option>`);
+            filtersData.sources.forEach(s => document.getElementById('sourceFilter').innerHTML += `<option value="${s}">${s}</option>`);
+            searchJobs();
+        }
+
+        async function searchJobs(page = 1) {
+            currentPage = page;
+            const params = new URLSearchParams({ search: document.getElementById('searchInput').value, category: document.getElementById('categoryFilter').value, location: document.getElementById('locationFilter').value, skill: document.getElementById('skillFilter').value, source: document.getElementById('sourceFilter').value, page, per_page: 12 });
+            const data = await fetch('/api/jobs?' + params).then(r => r.json());
+            document.getElementById('resultsInfo').innerHTML = `Tìm thấy <strong>${data.total.toLocaleString()}</strong> việc làm`;
+            document.getElementById('jobsGrid').innerHTML = data.jobs.map(job => {
+                const skills = [...(job.ProgrammingLanguages || '').split(','), ...(job.Technologies || '').split(',')].filter(s => s.trim()).slice(0, 5);
+                const salary = (job.SalaryMin || job.SalaryMax) ? `${job.SalaryMin || '?'} - ${job.SalaryMax || '?'} triệu` : 'Thỏa thuận';
+                return `<div class="job-card"><h3>${job.Title || 'N/A'}</h3><div class="company"><i class="ri-building-line"></i> ${job.Company || 'N/A'}</div><div class="meta"><span><i class="ri-map-pin-line"></i> ${job.City || 'N/A'}</span><span><i class="ri-money-dollar-circle-line"></i> ${salary}</span><span><i class="ri-briefcase-line"></i> ${job.ITRoleType || 'N/A'}</span></div><div class="skills">${skills.map(s => `<span class="skill-tag">${s.trim()}</span>`).join('')}</div></div>`;
+            }).join('');
+            document.getElementById('pagination').innerHTML = `<button onclick="searchJobs(${data.page - 1})" ${data.page <= 1 ? 'disabled' : ''}><i class="ri-arrow-left-s-line"></i> Trước</button><span>Trang ${data.page}/${data.total_pages}</span><button onclick="searchJobs(${data.page + 1})" ${data.page >= data.total_pages ? 'disabled' : ''}>Sau <i class="ri-arrow-right-s-line"></i></button>`;
+        }
+
+        function resetFilters() { ['searchInput', 'categoryFilter', 'locationFilter', 'skillFilter', 'sourceFilter'].forEach(id => document.getElementById(id).value = ''); searchJobs(1); }
+        function exportData() { window.open('/api/export', '_blank'); }
+
+        // Dashboard
+        async function loadStats() {
+            const data = await fetch('/api/stats').then(r => r.json());
+            document.getElementById('statsOverview').innerHTML = `
+                <div class="stat-card"><h3>${data.total_jobs.toLocaleString()}</h3><p>Tổng việc làm</p></div>
+                <div class="stat-card"><h3>${Object.keys(data.by_source).length}</h3><p>Nguồn dữ liệu</p></div>
+                <div class="stat-card"><h3>${Object.keys(data.by_category).length}</h3><p>Vị trí IT</p></div>
+                <div class="stat-card"><h3>${Object.keys(data.by_location).length}</h3><p>Thành phố</p></div>
+            `;
+            createBarChart('categoryChart', Object.keys(data.by_category), Object.values(data.by_category), 'Số lượng');
+            createBarChart('locationChart', Object.keys(data.by_location), Object.values(data.by_location), 'Số lượng', true);
+
+            // Source pie chart
+            new Chart(document.getElementById('sourceChart').getContext('2d'), {
+                type: 'pie',
+                data: { labels: Object.keys(data.by_source), datasets: [{ data: Object.values(data.by_source), backgroundColor: colors, borderWidth: 2, borderColor: '#1e293b' }] },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right', labels: { color: '#e2e8f0', padding: 12, font: { size: 11 } } } } }
+            });
+        }
+
+        async function loadSkills() {
+            const data = await fetch('/api/skills').then(r => r.json());
+            createBarChart('skillsChart', data.top_skills.slice(0, 15).map(s => s.skill), data.top_skills.slice(0, 15).map(s => s.count), 'Số lần', true);
+        }
+
+        async function loadSubcategory() {
+            const data = await fetch('/api/subcategory').then(r => r.json());
+            createBarChart('subcategoryChart', data.subcategories.slice(0, 15).map(s => s.name), data.subcategories.slice(0, 15).map(s => s.count), 'Số lượng', true);
+        }
+
+        function createBarChart(id, labels, data, label, horizontal = false) {
+            new Chart(document.getElementById(id).getContext('2d'), {
+                type: 'bar',
+                data: { labels, datasets: [{ label, data, backgroundColor: colors.slice(0, data.length), borderRadius: 4 }] },
+                options: { indexAxis: horizontal ? 'y' : 'x', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: '#94a3b8', maxRotation: 45, minRotation: 45 }, grid: { color: '#334155' } }, y: { ticks: { color: '#e2e8f0' }, grid: { color: '#334155' } } } }
+            });
+        }
+
+        async function loadSalary() {
+            const data = await fetch('/api/salary-analysis').then(r => r.json());
+            new Chart(document.getElementById('salaryChart').getContext('2d'), {
+                type: 'doughnut',
+                data: { labels: Object.keys(data), datasets: [{ data: Object.values(data), backgroundColor: colors, borderWidth: 2, borderColor: '#1e293b' }] },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right', labels: { color: '#e2e8f0', padding: 12, font: { size: 11 } } } } }
+            });
+        }
+
+        async function loadSalaryByCategory() {
+            const data = await fetch('/api/salary-by-category').then(r => r.json());
+            new Chart(document.getElementById('salaryByCategoryChart').getContext('2d'), {
+                type: 'bar',
+                data: { labels: data.map(d => d.category), datasets: [{ label: 'Triệu VND', data: data.map(d => d.avg_salary), backgroundColor: '#3b82f6', borderRadius: 4 }] },
+                options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: '#94a3b8' }, grid: { color: '#334155' } }, y: { ticks: { color: '#e2e8f0' }, grid: { color: '#334155' } } } }
+            });
+        }
+
+        async function loadSkillsTrend() {
+            const data = await fetch('/api/skills-trend').then(r => r.json());
+            const allSkills = new Set();
+            Object.values(data).forEach(skills => skills.slice(0, 8).forEach(s => allSkills.add(s.skill)));
+            const skillLabels = Array.from(allSkills);
+            const datasets = Object.entries(data).map(([source, skills], idx) => {
+                const skillMap = {};
+                skills.forEach(s => skillMap[s.skill] = s.count);
+                return { label: source, data: skillLabels.map(skill => skillMap[skill] || 0), backgroundColor: colors[idx], borderRadius: 3 };
+            });
+            new Chart(document.getElementById('skillsTrendChart').getContext('2d'), {
+                type: 'bar',
+                data: { labels: skillLabels, datasets },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#e2e8f0' } } }, scales: { x: { ticks: { color: '#94a3b8' }, grid: { color: '#334155' } }, y: { ticks: { color: '#e2e8f0' }, grid: { color: '#334155' } } } }
+            });
+        }
+
+        // Init
+        loadStats(); loadSkills(); loadSubcategory(); loadSalary(); loadSalaryByCategory(); loadSkillsTrend();
+    </script>
+</body>
+
+</html>
